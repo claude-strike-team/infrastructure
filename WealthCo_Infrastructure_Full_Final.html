@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WealthCo — Full Infrastructure Map</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #F4F4F0;
+  --surface: #FFFFFF;
+  --dark: #1F1F23;
+  --muted: #9A9599;
+  --border: #E2E2DE;
+  --green: #2E8871;
+  --green-light: #E8F4F0;
+  --blue: #306F93;
+  --blue-light: #E8F1F6;
+  --purple: #7C6CA8;
+  --purple-light: #F0EDF8;
+  --red: #C0616B;
+  --red-light: #FAF0F1;
+  --gold: #BD9521;
+  --gold-light: #FBF5E6;
+  --teal: #31D8AE;
+  --orange: #C07040;
+  --orange-light: #FAF0E8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.wordmark { font-size: 16px; font-weight: 400; letter-spacing: -0.3px; }
+.wordmark em { font-style: normal; color: var(--green); }
+.header-center h1 { font-size: 13px; font-weight: 500; letter-spacing: -0.2px; text-align: center; }
+.header-center p { font-size: 10px; color: var(--muted); margin-top: 2px; text-align: center; }
+.header-right { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
+
+/* ── LAYOUT ── */
+.main {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  min-height: calc(100vh - 65px);
+}
+
+/* ── LEFT PANEL ── */
+.left-panel {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+.panel-label {
+  font-size: 9px; font-weight: 500; letter-spacing: 1.6px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 6px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.role-btn {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: 9px;
+  border: 1.5px solid transparent; cursor: pointer;
+  transition: all 0.16s ease; background: transparent;
+  text-align: left; width: 100%;
+}
+.role-btn:hover { background: var(--bg); border-color: var(--border); }
+.role-btn.active { background: var(--dark); border-color: var(--dark); }
+.role-btn.active .role-name { color: #fff; }
+.role-btn.active .role-sub { color: rgba(255,255,255,0.45); }
+.role-btn.active .role-icon { background: rgba(255,255,255,0.1); }
+.role-icon {
+  width: 30px; height: 30px; border-radius: 7px;
+  background: var(--bg); display: flex; align-items: center;
+  justify-content: center; font-size: 14px; flex-shrink: 0;
+}
+.role-name { font-size: 12px; font-weight: 500; color: var(--dark); letter-spacing: -0.1px; }
+.role-sub { font-size: 9.5px; color: var(--muted); margin-top: 1px; font-family: 'DM Mono', monospace; }
+.role-divider { height: 1px; background: var(--border); margin: 4px 0; }
+.hint-text {
+  font-size: 10px; color: var(--muted); text-align: center;
+  margin-top: auto; padding-top: 20px; line-height: 1.6;
+}
+
+/* ── RIGHT PANEL ── */
+.right-panel {
+  padding: 28px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow-y: auto;
+}
+
+/* description panel — right column */
+.desc-panel {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 28px 22px;
+  overflow-y: auto;
+  position: sticky;
+  top: 65px;
+  height: calc(100vh - 65px);
+  display: flex;
+  flex-direction: column;
+}
+.desc-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex: 1; text-align: center; gap: 10px;
+}
+.desc-empty-icon { font-size: 28px; opacity: 0.25; }
+.desc-empty-text { font-size: 11px; color: var(--muted); line-height: 1.6; max-width: 180px; }
+.desc-content { display: none; flex-direction: column; gap: 0; animation: fadeUp 0.2s ease; }
+.desc-content.visible { display: flex; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.desc-eyebrow { font-size: 8.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.desc-role-name { font-size: 17px; font-weight: 500; color: var(--dark); letter-spacing: -0.3px; line-height: 1.2; margin-bottom: 4px; }
+.desc-group-tag { font-size: 9.5px; font-family: 'DM Mono', monospace; color: var(--muted); margin-bottom: 18px; }
+.desc-divider { height: 1px; background: var(--border); margin: 14px 0; }
+.desc-section-label { font-size: 8.5px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
+.desc-section-label.green { color: var(--green); }
+.desc-section-label.red { color: var(--red); }
+.desc-section-label.blue { color: var(--blue); }
+.desc-section-label.orange { color: var(--orange); }
+.desc-bullets { display: flex; flex-direction: column; gap: 7px; }
+.desc-bullet { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: #555; line-height: 1.6; }
+.desc-bullet-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.desc-bullet-dot.g { background: var(--green); }
+.desc-bullet-dot.r { background: var(--red); }
+.desc-bullet-dot.b { background: var(--blue); }
+.desc-bullet-dot.o { background: var(--orange); }
+.desc-note { font-size: 10px; color: var(--muted); background: var(--bg); border-radius: 7px; padding: 9px 11px; line-height: 1.6; font-style: italic; margin-top: 4px; }
+
+/* ── LAYER LABELS ── */
+.layer-tag {
+  font-size: 9px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.layer-tag::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── FLOW ARROW ── */
+.flow-arrow {
+  display: flex; align-items: center; padding: 8px 0 8px 20px; gap: 10px;
+}
+.flow-line {
+  width: 2px; height: 28px; background: var(--border); position: relative; flex-shrink: 0;
+}
+.flow-line::after {
+  content: '▼'; position: absolute; bottom: -13px; left: 50%;
+  transform: translateX(-50%); font-size: 10px; color: var(--border);
+}
+.flow-line.lit { background: #aaa; }
+.flow-line.lit::after { color: #aaa; }
+.flow-label { font-size: 9px; color: var(--muted); }
+
+/* ── ENTRA LAYER ── */
+.entra-layer {
+  background: var(--dark); border-radius: 12px;
+  padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+}
+.entra-left { flex-shrink: 0; width: 120px; }
+.el-label { font-size: 8px; letter-spacing: 1.3px; text-transform: uppercase; color: #555; margin-bottom: 3px; }
+.el-title { font-size: 13px; font-weight: 500; color: #fff; letter-spacing: -0.2px; }
+.el-sub { font-size: 9px; color: #555; margin-top: 3px; line-height: 1.4; }
+.entra-groups { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; }
+.eg-pill {
+  padding: 3px 9px; border-radius: 20px; font-size: 9px;
+  font-family: 'DM Mono', monospace; border: 1px solid #333;
+  background: #2a2a30; color: #666; transition: all 0.2s ease; white-space: nowrap;
+}
+.eg-pill.lit { border-color: var(--green); background: rgba(46,136,113,0.2); color: #5ecfad; }
+.eg-pill.r-pill { border-color: #4a2020; color: #6a4040; }
+.eg-pill.r-pill.lit { border-color: var(--red); background: rgba(192,97,107,0.2); color: #e89098; }
+
+/* ── SHAREPOINT LAYER ── */
+.sp-layer {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 16px 18px;
+}
+.sp-header-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.sp-badge { font-size: 8px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; color: var(--green); margin-bottom: 3px; }
+.sp-title { font-size: 13px; font-weight: 500; letter-spacing: -0.2px; }
+.sp-sub { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+/* Power Automate badge */
+.pa-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--orange-light); border: 1.5px solid transparent;
+  border-radius: 8px; padding: 7px 10px; transition: all 0.2s;
+  flex-shrink: 0;
+}
+.pa-badge.lit { border-color: var(--orange); }
+.pa-icon { font-size: 14px; }
+.pa-text { font-size: 9px; color: var(--orange); font-weight: 500; line-height: 1.3; }
+.pa-sub { font-size: 8.5px; color: #aaa; margin-top: 1px; }
+.pa-badge.lit .pa-sub { color: var(--orange); opacity: 0.7; }
+
+/* Hub */
+.hub-card {
+  background: var(--dark); border-radius: 8px; padding: 9px 18px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin-bottom: 12px; transition: all 0.2s; border: 1.5px solid transparent;
+}
+.hub-card.lit { background: var(--green); border-color: var(--green); }
+.hub-name { font-size: 12px; font-weight: 500; color: #fff; }
+.hub-tag { font-size: 9px; color: rgba(255,255,255,0.4); }
+.hub-card.lit .hub-tag { color: rgba(255,255,255,0.65); }
+.hub-idx { font-size: 8px; font-family: 'DM Mono', monospace; padding: 2px 7px; border-radius: 20px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+.hub-card.lit .hub-idx { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.3); }
+
+/* Sites grid */
+.sites-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.site-card {
+  border-radius: 8px; padding: 9px 9px 8px; border: 1.5px solid var(--border);
+  background: var(--bg); transition: all 0.22s ease; opacity: 0.35; cursor: default;
+}
+.site-card.lit { opacity: 1; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.07); border-color: #ccc; background: #fff; }
+.site-card.regulated.lit { border-color: var(--green); background: var(--green-light); }
+.site-card.entity.lit { border-color: var(--purple); background: var(--purple-light); }
+.site-card.excluded { opacity: 0.2 !important; transform: none !important; }
+.site-card.external.lit { border-color: var(--blue); background: var(--blue-light); }
+.sc-type { font-size: 7.5px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.site-card.regulated .sc-type { color: var(--green); }
+.site-card.entity .sc-type { color: var(--purple); }
+.site-card.excluded .sc-type { color: var(--red); }
+.site-card.external .sc-type { color: var(--blue); }
+.sc-name { font-size: 10.5px; font-weight: 500; color: var(--dark); line-height: 1.3; margin-bottom: 4px; letter-spacing: -0.1px; }
+.sc-groups { font-size: 8px; color: var(--muted); line-height: 1.4; margin-bottom: 5px; }
+.sc-index { display: inline-flex; align-items: center; gap: 4px; font-size: 7.5px; font-family: 'DM Mono', monospace; }
+.idx-dot { width: 5px; height: 5px; border-radius: 50%; }
+.idx-on { background: var(--green); }
+.idx-off { background: var(--red); }
+.idx-ext { background: var(--blue); }
+.sc-index span { color: var(--muted); }
+
+/* Archive note */
+.archive-row {
+  margin-top: 10px; background: var(--bg); border-radius: 7px;
+  padding: 7px 12px; font-size: 9px; color: #888;
+  display: flex; align-items: center; gap: 7px;
+}
+.archive-row strong { color: #635E6E; }
+
+/* ── SPLIT ARROWS ROW ── */
+.split-arrows-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 44px;
+}
+.sa-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 2px; }
+.sa-line { width: 2px; height: 30px; background: var(--border); position: relative; }
+.sa-line::after { content: '▼'; position: absolute; bottom: -13px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--border); }
+.sa-line.lit { background: #999; }
+.sa-line.lit::after { color: #999; }
+.sa-label { font-size: 8.5px; color: var(--muted); margin-top: 18px; font-family: 'DM Mono', monospace; text-align: center; white-space: nowrap; }
+
+/* ── BOTTOM SPLIT ── */
+.bottom-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Claude card */
+.claude-card {
+  background: var(--dark); border-radius: 12px; padding: 16px 18px;
+  border: 1.5px solid transparent; transition: all 0.25s ease;
+}
+.claude-card.lit { border-color: var(--teal); }
+.cc-eyebrow { font-size: 8px; letter-spacing: 1.3px; text-transform: uppercase; color: #555; margin-bottom: 4px; }
+.cc-title { font-size: 13px; font-weight: 500; color: #fff; letter-spacing: -0.2px; margin-bottom: 10px; }
+.cc-rules { display: flex; flex-direction: column; gap: 6px; }
+.cc-rule { font-size: 9.5px; color: #555; line-height: 1.5; display: flex; gap: 7px; align-items: flex-start; }
+.cc-rule.active-rule { color: #aaa; }
+.crd { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.crd-g { background: var(--teal); }
+.crd-r { background: var(--red); }
+.cc-rule strong { color: #777; font-weight: 500; }
+.cc-rule.active-rule strong { color: #ccc; }
+
+/* Snowflake card */
+.snow-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; transition: all 0.25s ease;
+  display: flex; flex-direction: column;
+}
+.snow-card.lit { border-color: var(--blue); background: var(--blue-light); }
+.sc2-eyebrow { font-size: 8px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+.sc2-title { font-size: 13px; font-weight: 500; color: var(--dark); letter-spacing: -0.2px; margin-bottom: 10px; }
+.sc2-steps { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.sc2-step { display: flex; gap: 8px; align-items: flex-start; font-size: 9.5px; color: #aaa; line-height: 1.5; }
+.sc2-step.lit-step { color: var(--dark); }
+.step-n {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #f0f0f0; border: 1px solid #ccc;
+  font-size: 8px; font-weight: 600; color: #aaa;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px; transition: all 0.2s;
+}
+.sc2-step.lit-step .step-n { background: var(--blue); border-color: var(--blue); color: #fff; }
+.sc2-step strong { color: #ccc; font-weight: 500; }
+.sc2-step.lit-step strong { color: var(--dark); }
+
+/* Zendesk card */
+.zendesk-row {
+  margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.snow-card.lit .zendesk-row { border-color: rgba(48,111,147,0.3); }
+.zd-label { font-size: 8px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.zd-box {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--bg); border: 1.5px solid transparent;
+  border-radius: 8px; padding: 8px 10px; transition: all 0.2s;
+}
+.snow-card.lit .zd-box { border-color: var(--blue); background: rgba(48,111,147,0.08); }
+.zd-icon { font-size: 16px; flex-shrink: 0; }
+.zd-text { font-size: 9px; color: var(--muted); line-height: 1.5; }
+.snow-card.lit .zd-text { color: var(--dark); }
+.zd-text strong { color: var(--dark); font-weight: 500; font-size: 10px; display: block; margin-bottom: 1px; }
+.zd-arrow {
+  display: flex; align-items: center; gap: 5px; font-size: 9px;
+  color: var(--muted); margin-top: 5px; font-family: 'DM Mono', monospace;
+}
+.snow-card.lit .zd-arrow { color: var(--blue); }
+
+/* Mighty Networks note */
+.mn-note {
+  margin-top: 10px; padding: 8px 10px;
+  background: var(--bg); border-radius: 7px;
+  border: 1px dashed var(--border); font-size: 9px; color: var(--muted); line-height: 1.5;
+}
+.mn-note strong { color: #635E6E; }
+
+/* Reset */
+.reset-btn {
+  display: block; margin: 20px auto 0;
+  padding: 8px 20px; border-radius: 20px;
+  border: 1.5px solid var(--border); background: transparent;
+  font-size: 10px; font-family: 'DM Mono', monospace;
+  color: var(--muted); cursor: pointer; letter-spacing: 0.5px;
+  transition: all 0.15s;
+}
+.reset-btn:hover { border-color: var(--dark); color: var(--dark); }
+
+/* Type legend */
+.type-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.tl-item { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--muted); }
+.tl-sw { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+/* PA pills */
+.pa-pill {
+  font-size: 8px; font-family: 'DM Mono', monospace;
+  background: rgba(192,112,64,0.07); border: 1px solid rgba(192,112,64,0.18);
+  border-radius: 10px; padding: 2px 7px; color: #b8855a;
+  transition: all 0.18s ease;
+}
+.pa-pill.pa-lit {
+  background: rgba(192,112,64,0.22); border-color: var(--orange);
+  color: var(--orange); font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(192,112,64,0.15);
+}
+.pa-pill.pa-pill-red { background: rgba(192,96,107,0.07); border-color: rgba(192,96,107,0.2); color: #b86070; }
+.pa-pill.pa-pill-red.pa-lit { background: rgba(192,96,107,0.18); border-color: var(--red); color: var(--red); box-shadow: 0 0 0 2px rgba(192,96,107,0.12); }
+.bidir-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 8px; font-family: 'DM Mono', monospace;
+  color: var(--blue); background: var(--blue-light);
+  border: 1px solid rgba(48,111,147,0.3); border-radius: 10px;
+  padding: 2px 7px; margin-left: 6px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">WealthCo<em>.</em></div>
+  <div class="header-center">
+    <h1>SharePoint governance — full infrastructure &amp; data flow</h1>
+    <p>Select a user role to trace its complete path through every system</p>
+  </div>
+  <div class="header-right">v3 · all connections · confidential</div>
+</header>
+
+<div class="main">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="panel-label">User roles</div>
+
+    <button class="role-btn" data-role="allstaff" onclick="selectRole(this)">
+      <div class="role-icon">👥</div>
+      <div><div class="role-name">All Staff</div><div class="role-sub">WC-All-Staff</div></div>
+    </button>
+    <button class="role-btn" data-role="advisor" onclick="selectRole(this)">
+      <div class="role-icon">📋</div>
+      <div><div class="role-name">Advisors</div><div class="role-sub">WC-Advisors</div></div>
+    </button>
+    <button class="role-btn" data-role="planner" onclick="selectRole(this)">
+      <div class="role-icon">🗂️</div>
+      <div><div class="role-name">Financial Planner</div><div class="role-sub">Advisors + WAM + WRM</div></div>
+    </button>
+    <button class="role-btn" data-role="finance" onclick="selectRole(this)">
+      <div class="role-icon">💰</div>
+      <div><div class="role-name">Finance</div><div class="role-sub">WC-Finance</div></div>
+    </button>
+    <button class="role-btn" data-role="technology" onclick="selectRole(this)">
+      <div class="role-icon">💻</div>
+      <div><div class="role-name">Technology</div><div class="role-sub">WC-Technology</div></div>
+    </button>
+    <button class="role-btn" data-role="wam" onclick="selectRole(this)">
+      <div class="role-icon">🏦</div>
+      <div><div class="role-name">WAM team</div><div class="role-sub">WC-WAM</div></div>
+    </button>
+    <button class="role-btn" data-role="wrm" onclick="selectRole(this)">
+      <div class="role-icon">🛡️</div>
+      <div><div class="role-name">WRM team</div><div class="role-sub">WC-WRM</div></div>
+    </button>
+    <button class="role-btn" data-role="advisordesk" onclick="selectRole(this)">
+      <div class="role-icon">🚀</div>
+      <div><div class="role-name">Advisor Desk</div><div class="role-sub">WC-Advisor-Desk</div></div>
+    </button>
+    <div class="role-divider"></div>
+    <button class="role-btn" data-role="executive" onclick="selectRole(this)">
+      <div class="role-icon">🔒</div>
+      <div><div class="role-name">Executive</div><div class="role-sub">David / Sophie</div></div>
+    </button>
+    <button class="role-btn" data-role="cpa" onclick="selectRole(this)">
+      <div class="role-icon">🤝</div>
+      <div><div class="role-name">CPA Partners</div><div class="role-sub">WC-IAN-External</div></div>
+    </button>
+    <button class="role-btn" data-role="auditor" onclick="selectRole(this)">
+      <div class="role-icon">🔍</div>
+      <div><div class="role-name">Regulator / Auditor</div><div class="role-sub">Time-limited guest</div></div>
+    </button>
+
+    <div class="hint-text">Click a role to trace its full path through every system layer</div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- ENTRA -->
+    <div class="layer-tag">Identity &amp; access — Microsoft Entra ID</div>
+    <div class="entra-layer">
+      <div class="entra-left">
+        <div class="el-label">Entra ID</div>
+        <div class="el-title">13 security groups</div>
+        <div class="el-sub">All access governed here. Pure IT provisions. Sophie assigns to sites.</div>
+      </div>
+      <div class="entra-groups" id="entraGroups">
+        <span class="eg-pill" data-g="allstaff">WC-All-Staff</span>
+        <span class="eg-pill" data-g="leadership">WC-Leadership</span>
+        <span class="eg-pill" data-g="finance">WC-Finance</span>
+        <span class="eg-pill" data-g="advisors">WC-Advisors</span>
+        <span class="eg-pill" data-g="operations">WC-Operations</span>
+        <span class="eg-pill" data-g="technology">WC-Technology</span>
+        <span class="eg-pill" data-g="wam">WC-WAM</span>
+        <span class="eg-pill" data-g="wrm">WC-WRM</span>
+        <span class="eg-pill" data-g="advisordesk">WC-Advisor-Desk</span>
+        <span class="eg-pill" data-g="ianext">WC-IAN-External</span>
+        <span class="eg-pill r-pill" data-g="strategic">WC-Strategic-Restricted</span>
+        <span class="eg-pill r-pill" data-g="hr">WC-HR-Restricted</span>
+        <span class="eg-pill" data-g="guests" style="border-style:dashed;color:#444;">WC-External-Guests</span>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div class="flow-arrow">
+      <div class="flow-line" id="fl1"></div>
+      <span class="flow-label">group membership → site access permissions</span>
+    </div>
+
+    <!-- SHAREPOINT -->
+    <div class="layer-tag">Content store — Microsoft SharePoint (12 sites)</div>
+    <div class="sp-layer" id="spLayer">
+      <div class="sp-header-row">
+        <div>
+          <div class="sp-badge">Microsoft SharePoint</div>
+          <div class="sp-title">Hub &amp; spoke — all content lives here</div>
+          <div class="sp-sub">12 sites · archive library on every site · naming convention enforced · version control on all libraries</div>
+        </div>
+        <!-- Power Automate badge -->
+        <div class="pa-badge lit" style="border-color:var(--orange);">
+          <div class="pa-icon">⚡</div>
+          <div>
+            <div class="pa-text">Power Automate</div>
+            <div class="pa-sub" style="color:var(--orange);opacity:0.7;">always running · 3 flows</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-card" id="siteHub">
+        <span style="font-size:15px;">🏠</span>
+        <div><div class="hub-name">WealthCo Intranet Hub</div><div class="hub-tag">All staff · navigation anchor · The Wall · audience-targeted links</div></div>
+        <span class="hub-idx">✦ Claude indexed</span>
+      </div>
+
+      <div class="sites-grid">
+        <div class="site-card" data-site="cs" data-groups="allstaff,advisors,operations,leadership">
+          <div class="sc-type">Functional</div>
+          <div class="sc-name">Client Services</div>
+          <div class="sc-groups">Advisors · Ops · Leadership</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card" data-site="fin" data-groups="finance">
+          <div class="sc-type">Functional</div>
+          <div class="sc-name">Finance &amp; Reporting</div>
+          <div class="sc-groups">Finance · CRA 7-yr</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card" data-site="ops" data-groups="allstaff">
+          <div class="sc-type">Functional</div>
+          <div class="sc-name">Operations</div>
+          <div class="sc-groups">All staff</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card" data-site="tech" data-groups="technology,leadership">
+          <div class="sc-type">Functional</div>
+          <div class="sc-name">Technology</div>
+          <div class="sc-groups">Technology · Leadership</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card regulated" data-site="wam" data-groups="wam">
+          <div class="sc-type">Regulated</div>
+          <div class="sc-name">WAM</div>
+          <div class="sc-groups">WC-WAM · ASC / BCSC</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card regulated" data-site="wrm" data-groups="wrm">
+          <div class="sc-type">Regulated</div>
+          <div class="sc-name">WRM</div>
+          <div class="sc-groups">WC-WRM · AIC / FSRA</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card entity" data-site="ad" data-groups="advisordesk">
+          <div class="sc-type">Legal entity</div>
+          <div class="sc-name">Advisor Desk</div>
+          <div class="sc-groups">WC-Advisor-Desk · Motiv 25%</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card" data-site="ian-i" data-groups="advisors,leadership">
+          <div class="sc-type">Functional</div>
+          <div class="sc-name">IAN — Internal</div>
+          <div class="sc-groups">Advisors · Leadership</div>
+          <div class="sc-index"><div class="idx-dot idx-on"></div><span>Claude indexed</span></div>
+        </div>
+        <div class="site-card external" data-site="ian-e" data-groups="ianext">
+          <div class="sc-type">External</div>
+          <div class="sc-name">IAN — Partner Resources</div>
+          <div class="sc-groups">CPA guests · doc distrib.</div>
+          <div class="sc-index"><div class="idx-dot idx-ext"></div><span>Not indexed</span></div>
+        </div>
+        <div class="site-card excluded" data-site="ma" data-groups="strategic">
+          <div class="sc-type">Restricted</div>
+          <div class="sc-name">Strategic &amp; M&amp;A</div>
+          <div class="sc-groups">David + Sophie only</div>
+          <div class="sc-index"><div class="idx-dot idx-off"></div><span>Excluded</span></div>
+        </div>
+        <div class="site-card excluded" data-site="hr" data-groups="hr">
+          <div class="sc-type">Restricted</div>
+          <div class="sc-name">HR</div>
+          <div class="sc-groups">David · Sophie · Leah</div>
+          <div class="sc-index"><div class="idx-dot idx-off"></div><span>Excluded</span></div>
+        </div>
+      </div>
+
+      <div class="archive-row">
+        <span>🗄</span>
+        <span><strong>Archive libraries</strong> on every site — read-only, retention-tiered, excluded from Claude index and Snowflake ingestion. Purge candidates require David + Sophie explicit sign-off.</span>
+      </div>
+
+      <div class="type-legend">
+        <div class="tl-item"><div class="tl-sw" style="background:#e0e0e6;border:1.5px solid #ccc;"></div>Functional</div>
+        <div class="tl-item"><div class="tl-sw" style="background:#E8F4F0;border:1.5px solid #2E8871;"></div>Regulated entity</div>
+        <div class="tl-item"><div class="tl-sw" style="background:#F0EDF8;border:1.5px solid #7C6CA8;"></div>Separate legal entity</div>
+        <div class="tl-item"><div class="tl-sw" style="background:#E8F1F6;border:1.5px solid #306F93;"></div>External-facing</div>
+        <div class="tl-item"><div class="tl-sw" style="background:#FAF0F1;border:1.5px solid #C0616B;"></div>Permanently excluded</div>
+      </div>
+    </div>
+
+    <!-- SPLIT ARROWS -->
+    <div class="split-arrows-row">
+      <div class="sa-col">
+        <div class="sa-line" id="arrowClaude"></div>
+        <div class="sa-label">M365 Connector · reads live index</div>
+      </div>
+      <div class="sa-col">
+        <div class="sa-line" id="arrowSnow"></div>
+        <div class="sa-label">metadata ingested + bidirectional for Advisor Desk</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SPLIT -->
+    <div class="bottom-split">
+
+      <!-- CLAUDE -->
+      <div class="claude-card" id="claudeCard">
+        <div class="cc-eyebrow">AI layer</div>
+        <div class="cc-title">Claude M365 Connector</div>
+        <div class="cc-rules" id="claudeRules">
+          <div class="cc-rule"><div class="crd crd-g"></div><div>Select a role to see which sites Claude queries for this user.</div></div>
+          <div class="cc-rule"><div class="crd crd-r"></div><div><strong>Strategic &amp; M&amp;A and HR permanently excluded</strong> at connector level — not just permissions.</div></div>
+          <div class="cc-rule"><div class="crd crd-r"></div><div>Archive libraries excluded across all sites. No data copied or stored.</div></div>
+        </div>
+      </div>
+
+      <!-- SNOWFLAKE + ZENDESK -->
+      <div class="snow-card" id="snowCard">
+        <div class="sc2-eyebrow">Data lake + external service</div>
+        <div class="sc2-title">Snowflake + Cortex AI</div>
+        <div class="sc2-steps" id="snowSteps">
+          <div class="sc2-step"><div class="step-n">—</div><div>Select a role to see which sites feed Snowflake and how the data lake connects.</div></div>
+          <div class="sc2-step"><div class="step-n" style="background:#e8f0f6;border-color:#6290AB;color:#306F93;">i</div><div><strong>RBAC mirrors Entra ID</strong> — 13 security groups map directly to Snowflake roles.</div></div>
+        </div>
+
+        <!-- Zendesk always visible, lights up when relevant -->
+        <div class="zendesk-row">
+          <div class="zd-label">External service connection</div>
+          <div class="zd-box" id="zdBox">
+            <div class="zd-icon">🎧</div>
+            <div class="zd-text">
+              <strong>Zendesk</strong>
+              Client service history retrieved into Advisor Desk agent briefings. Not a SharePoint connection — Snowflake reads Zendesk directly and surfaces via Advisor Desk.
+            </div>
+          </div>
+          <div class="zd-arrow" id="zdArrow">
+            <span>Zendesk</span>
+            <span>→ Snowflake →</span>
+            <span>Advisor Desk agent</span>
+          </div>
+        </div>
+
+        <!-- Mighty Networks boundary note -->
+        <div class="mn-note" id="mnNote">
+          <strong>Mighty Networks</strong> — community, CPD, and education content for the CPA network. Stays in Mighty Networks. IAN Partner Resources (SharePoint) handles document distribution only. No duplication.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Power Automate flows detail panel — always visible, site pills highlight on role select -->
+    <div style="margin-top: 12px; background: var(--orange-light); border: 1.5px solid rgba(192,112,64,0.4); border-radius: 12px; padding: 16px 18px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:14px;">⚡</span>
+          <div>
+            <div style="font-size:10px; font-weight:500; color:var(--dark); letter-spacing:-0.1px;">Power Automate — 3 governance flows</div>
+            <div style="font-size:9px; color:var(--muted); margin-top:1px;">Site-level automations · always running · select a role to see which sites it touches in each flow</div>
+          </div>
+        </div>
+        <div id="paRoleTag" style="font-size:9px;font-family:'DM Mono',monospace;color:var(--orange);background:rgba(192,112,64,0.12);border:1px solid rgba(192,112,64,0.3);border-radius:10px;padding:3px 10px;opacity:0;transition:opacity 0.2s;"></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;">
+
+        <!-- Flow 1 -->
+        <div style="background: white; border-radius: 8px; padding: 12px 13px; border: 1px solid rgba(192,112,64,0.2);">
+          <div style="font-size: 10px; font-weight: 500; color: var(--dark); margin-bottom: 5px;">Flow 1 — Naming enforcement</div>
+          <div style="font-size: 9px; color: var(--muted); line-height: 1.5; margin-bottom: 8px;">Fires on every file upload. Checks <span style="font-family:'DM Mono',monospace;font-size:8.5px;">YYYY-MM-DD_[Entity]_[Description]_v[n]</span>. Non-compliant files trigger a Teams alert to the uploader.</div>
+          <div style="font-size: 8px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; color:var(--orange); margin-bottom:4px;">Runs on</div>
+          <div style="display:flex; flex-wrap:wrap; gap:3px;" id="f1pills">
+            <span class="pa-pill" data-pasite="hub">Hub</span>
+            <span class="pa-pill" data-pasite="cs">Client Services</span>
+            <span class="pa-pill" data-pasite="fin">Finance</span>
+            <span class="pa-pill" data-pasite="ops">Operations</span>
+            <span class="pa-pill" data-pasite="tech">Technology</span>
+            <span class="pa-pill" data-pasite="wam">WAM</span>
+            <span class="pa-pill" data-pasite="wrm">WRM</span>
+            <span class="pa-pill" data-pasite="ad">Advisor Desk</span>
+            <span class="pa-pill" data-pasite="ian-i">IAN Internal</span>
+            <span class="pa-pill" data-pasite="ian-e" style="opacity:0.45;">IAN Partner</span>
+            <span class="pa-pill" data-pasite="ma">Strategic &amp; M&amp;A</span>
+            <span class="pa-pill" data-pasite="hr">HR</span>
+          </div>
+        </div>
+
+        <!-- Flow 2 -->
+        <div style="background: white; border-radius: 8px; padding: 12px 13px; border: 1px solid rgba(192,112,64,0.2);">
+          <div style="font-size: 10px; font-weight: 500; color: var(--dark); margin-bottom: 5px;">Flow 2 — Archive age alert</div>
+          <div style="font-size: 9px; color: var(--muted); line-height: 1.5; margin-bottom: 8px;">Scheduled scan. Flags files 3+ years untouched. Notifies content lead. 30-day claim window — unclaimed files move to Archive library automatically.</div>
+          <div style="font-size: 8px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; color:var(--orange); margin-bottom:4px;">Runs on</div>
+          <div style="display:flex; flex-wrap:wrap; gap:3px;" id="f2pills">
+            <span class="pa-pill" data-pasite="hub">Hub</span>
+            <span class="pa-pill" data-pasite="cs">Client Services</span>
+            <span class="pa-pill" data-pasite="fin">Finance</span>
+            <span class="pa-pill" data-pasite="ops">Operations</span>
+            <span class="pa-pill" data-pasite="tech">Technology</span>
+            <span class="pa-pill" data-pasite="wam">WAM</span>
+            <span class="pa-pill" data-pasite="wrm">WRM</span>
+            <span class="pa-pill" data-pasite="ad">Advisor Desk</span>
+            <span class="pa-pill" data-pasite="ian-i">IAN Internal</span>
+            <span class="pa-pill" data-pasite="ian-e" style="opacity:0.45;">IAN Partner — lower priority</span>
+          </div>
+        </div>
+
+        <!-- Flow 3 -->
+        <div style="background: white; border-radius: 8px; padding: 12px 13px; border: 1px solid rgba(192,112,64,0.2);">
+          <div style="font-size: 10px; font-weight: 500; color: var(--dark); margin-bottom: 5px;">Flow 3 — Purge escalation</div>
+          <div style="font-size: 9px; color: var(--muted); line-height: 1.5; margin-bottom: 8px;">Triggers when <span style="font-family:'DM Mono',monospace;font-size:8.5px;">WC_Classification = "Purge-Candidate"</span>. Routes approval to David + Sophie. <strong style="color:var(--dark);">No deletion without explicit sign-off.</strong></div>
+          <div style="font-size: 8px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; color:var(--orange); margin-bottom:4px;">Runs on — regulatory &amp; sensitive sites</div>
+          <div style="display:flex; flex-wrap:wrap; gap:3px;" id="f3pills">
+            <span class="pa-pill" data-pasite="fin">Finance</span>
+            <span class="pa-pill" data-pasite="wam">WAM</span>
+            <span class="pa-pill" data-pasite="wrm">WRM</span>
+            <span class="pa-pill" data-pasite="cs">Client Services</span>
+            <span class="pa-pill" data-pasite="ops">Operations</span>
+            <span class="pa-pill" data-pasite="ad">Advisor Desk</span>
+            <span class="pa-pill pa-pill-red" data-pasite="ma">Strategic &amp; M&amp;A</span>
+            <span class="pa-pill pa-pill-red" data-pasite="hr">HR</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">CLEAR SELECTION</button>
+
+  </div><!-- /right-panel -->
+
+  <!-- DESCRIPTION PANEL — right column -->
+  <div class="desc-panel">
+    <div class="desc-empty" id="descEmpty">
+      <div class="desc-empty-icon">←</div>
+      <div class="desc-empty-text">Select a role on the left to see a plain-English explanation of what is being visualised</div>
+    </div>
+    <div class="desc-content" id="descContent">
+      <div class="desc-eyebrow">Role</div>
+      <div class="desc-role-name" id="dRoleName"></div>
+      <div class="desc-group-tag" id="dGroupTag"></div>
+      <div class="desc-section-label green">Who they are</div>
+      <div class="desc-bullets" id="dWho"></div>
+      <div class="desc-divider"></div>
+      <div class="desc-section-label green">What they can access</div>
+      <div class="desc-bullets" id="dAccess"></div>
+      <div class="desc-divider"></div>
+      <div class="desc-section-label blue">What Claude sees for them</div>
+      <div class="desc-bullets" id="dClaude"></div>
+      <div class="desc-divider"></div>
+      <div class="desc-section-label red">What's blocked — and why</div>
+      <div class="desc-bullets" id="dBlocked"></div>
+      <div class="desc-divider"></div>
+      <div class="desc-section-label orange">Power Automate — what's watching their content</div>
+      <div class="desc-bullets" id="dPA"></div>
+      <div id="dNote" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+const narratives = {
+  allstaff: {
+    who: [
+      { d:'g', t:'Every WealthCo employee — all offices, all departments' },
+      { d:'g', t:'The broadest access tier; includes admin staff, operations, support roles' },
+    ],
+    access: [
+      { d:'g', t:'Intranet Hub — the main landing page, The Wall, company-wide announcements' },
+      { d:'g', t:'Client Services — general client-facing resources and shared operational content' },
+      { d:'g', t:'Operations — company policies, vendor info, facilities, admin procedures' },
+      { d:'r', t:'No access to Finance, WAM, WRM, Technology, or any restricted sites' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, and Operations on behalf of this user' },
+      { d:'b', t:'Claude surfaces only content from those three sites — nothing from Finance, WAM, WRM, or Technology is ever returned, even if the user asks' },
+    ],
+    blocked: [
+      { d:'r', t:'Finance & Reporting — CRA-governed financial data. Finance group only.' },
+      { d:'r', t:'WAM, WRM — regulated entity content. Auditor-scoped. Separate security groups required.' },
+      { d:'r', t:'Technology — sensitive M365 admin, data lake, and AI infrastructure docs. Not appropriate for broad staff access.' },
+      { d:'r', t:'Strategic & M&A and HR — permanently excluded, full stop.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 watches every file they upload across Hub, Client Services, and Operations — naming convention enforced immediately' },
+      { d:'o', t:'Flow 2 scans their content every 30 days — files untouched for 3+ years are flagged to their content lead' },
+      { d:'o', t:'Flow 3 does not apply directly — general staff do not classify files as purge candidates' },
+    ],
+    note: null
+  },
+  advisor: {
+    who: [
+      { d:'g', t:'All licensed advisors and financial planners with direct client relationships' },
+      { d:'g', t:'Internal WealthCo staff — not CPA firm partners (those use Advisor Desk only)' },
+    ],
+    access: [
+      { d:'g', t:'Hub, Client Services, Operations — same baseline as all staff' },
+      { d:'g', t:'IAN Network — Internal: firm agreements, onboarding docs, performance data for all 15 CPA firms, organised by firm sub-library' },
+      { d:'r', t:'WAM, WRM not included at this base level — advisors needing a full client picture are also added to WC-WAM and WC-WRM (see Financial Planner role)' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, Operations, and IAN Internal simultaneously' },
+      { d:'b', t:'A single Claude query can assemble context from all four sites — no manual navigation between them' },
+    ],
+    blocked: [
+      { d:'r', t:'WAM and WRM — not included unless the advisor holds those group memberships additionally. Access is additive by design.' },
+      { d:'r', t:'Finance — separate governance track. Not relevant to advisor workflow.' },
+      { d:'r', t:'IAN Partner Resources — that site is for CPA guests. Internal advisors use IAN Internal.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming on every upload to Client Services and IAN Internal' },
+      { d:'o', t:'Flow 2 monitors IAN Internal — firm documents that go stale are flagged to the content lead' },
+      { d:'o', t:'Flow 3 not directly applicable at this role level' },
+    ],
+    note: null
+  },
+  planner: {
+    who: [
+      { d:'g', t:'A financial planner serving clients across investment, insurance, and planning — the most access-intensive internal role' },
+      { d:'g', t:'Holds three group memberships simultaneously: WC-Advisors + WC-WAM + WC-WRM' },
+      { d:'g', t:'This is the additive access model in action — entity separation is invisible to the advisor' },
+    ],
+    access: [
+      { d:'g', t:'Everything in the Advisor tier, plus WAM and WRM' },
+      { d:'g', t:'WAM: client investment positions, portfolio records, regulatory filings' },
+      { d:'g', t:'WRM: client insurance coverage, compliance docs, provincial regulator filings' },
+      { d:'g', t:'Client Services: financial plans, client correspondence, service history' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries all six sites simultaneously — WAM + WRM + Client Services + Hub + Operations + IAN Internal' },
+      { d:'b', t:'A single question like "give me a briefing on Client X" returns investment position (WAM), insurance coverage (WRM), and planning context (Client Services) in one response' },
+      { d:'b', t:'The unified client ID is the connective tissue — documents are linked across sites by client identifier' },
+    ],
+    blocked: [
+      { d:'r', t:'Finance & Reporting — separate governance. Not part of client advisory workflow.' },
+      { d:'r', t:'Technology — internal infrastructure docs. Not relevant.' },
+      { d:'r', t:'Strategic & M&A and HR — permanently excluded for everyone.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming across all six sites this role writes to' },
+      { d:'o', t:'Flow 2 monitors WAM, WRM, and Client Services — regulatory content that goes stale is flagged' },
+      { d:'o', t:'Flow 3 watches WAM, WRM, and Client Services — any purge candidate in these sites escalates to David and Sophie immediately' },
+    ],
+    note: 'This role represents the target end-state for internal advisors. Additive group membership must be explicitly documented and approved by David before Phase 2.'
+  },
+  finance: {
+    who: [
+      { d:'g', t:'Yan (Controller) and the Finance team — the smallest and most tightly scoped internal group' },
+      { d:'g', t:'David and Sophie are also members of WC-Finance as part of their executive oversight role' },
+    ],
+    access: [
+      { d:'g', t:'Hub, Client Services, Operations — baseline' },
+      { d:'g', t:'Finance & Reporting — the only group with access to this site. CRA 7-year retention applies to all content here.' },
+      { d:'r', t:'No access to WAM, WRM, Technology, or restricted sites' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, Operations, and Finance & Reporting' },
+      { d:'b', t:'Finance is the only role that gets Finance & Reporting content in Claude responses' },
+    ],
+    blocked: [
+      { d:'r', t:'WAM, WRM — regulated entity content. Separate access model for regulatory scoping.' },
+      { d:'r', t:'Technology — infrastructure docs. Not relevant to finance workflow.' },
+      { d:'r', t:'Strategic & M&A — permanently excluded. M&A financial data lives on David\'s personal OneDrive, not in SharePoint.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming on every upload to Finance & Reporting — critical for CRA audit readiness' },
+      { d:'o', t:'Flow 2 scans Finance & Reporting — stale financial records flagged to Yan as content lead' },
+      { d:'o', t:'Flow 3 watches Finance & Reporting — any file flagged as purge candidate requires David and Sophie sign-off. CRA 7-year minimum applies.' },
+    ],
+    note: null
+  },
+  technology: {
+    who: [
+      { d:'g', t:'The Technology team and Advisor Desk builders — Bryton owns this domain' },
+      { d:'g', t:'Leadership (David, Sophie, CRO, CIO, Leah) are also in WC-Technology via WC-Leadership' },
+    ],
+    access: [
+      { d:'g', t:'Hub, Client Services, Operations — baseline' },
+      { d:'g', t:'Technology site: M365 administration, Snowflake/data lake governance, AI infrastructure docs, security documentation, tech vendor contracts' },
+      { d:'r', t:'Advisor Desk is separate — Technology holds WealthCo\'s internal tech ops; Advisor Desk holds the 75/25 entity\'s IP and product docs' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, Operations, and Technology' },
+      { d:'b', t:'Technology content is sensitive — data lake architecture, security docs, M365 admin. Scoped to this group only.' },
+    ],
+    blocked: [
+      { d:'r', t:'Advisor Desk — different access model. Entity separation means Technology team members are in WC-Advisor-Desk only if they work on that product.' },
+      { d:'r', t:'Finance, WAM, WRM — separate domain governance.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming on Technology site uploads — important for infrastructure documentation consistency' },
+      { d:'o', t:'Flow 2 scans Technology site — stale architecture docs and vendor contracts flagged to Bryton' },
+      { d:'o', t:'Flow 3 watches Technology site — sensitive infrastructure docs flagged as purge candidates escalate to David and Sophie' },
+    ],
+    note: null
+  },
+  wam: {
+    who: [
+      { d:'g', t:'WAM portfolio managers and relevant compliance staff' },
+      { d:'g', t:'The WAM site exists specifically because ASC and BCSC examiners need a clean, bounded view of WAM only — no other WealthCo content visible during an audit' },
+    ],
+    access: [
+      { d:'g', t:'Hub, Client Services, Operations — baseline' },
+      { d:'g', t:'WAM site: investment records, regulatory filings, portfolio documents, client positions — all scoped to WC-WAM' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, Operations, and WAM' },
+      { d:'b', t:'WAM content is Claude-indexed — portfolio managers can query investment records and regulatory filings through Claude' },
+    ],
+    blocked: [
+      { d:'r', t:'WRM — separate regulated entity. Insurance content is not cross-accessible without explicit dual group membership.' },
+      { d:'r', t:'Technology, Finance — separate domains.' },
+      { d:'r', t:'Strategic & M&A — permanently excluded.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming on every WAM upload — critical for regulatory audit readiness' },
+      { d:'o', t:'Flow 2 monitors WAM — stale regulatory filings flagged. Compliance content is exempt from auto-archive.' },
+      { d:'o', t:'Flow 3 is particularly important here — any WAM file approaching purge candidacy escalates to David and Sophie. ASC/BCSC retention requirements apply.' },
+    ],
+    note: 'Examiner access during an audit is provisioned by Sophie as a time-limited, read-only guest account scoped to WAM only. The Snowflake RBAC role for WAM mirrors this exact scoping.'
+  },
+  wrm: {
+    who: [
+      { d:'g', t:'WRM insurance advisors and relevant compliance staff' },
+      { d:'g', t:'The WRM site exists because provincial insurance regulators (AIC, ICBC, FSRA, and others) are increasing audit intensity — WRM needs the same clean, bounded structure as WAM' },
+    ],
+    access: [
+      { d:'g', t:'Hub, Client Services, Operations — baseline' },
+      { d:'g', t:'WRM site: insurance records, compliance docs, provincial regulator filings, policy documentation' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, Operations, and WRM' },
+      { d:'b', t:'Insurance compliance content and client coverage records are surfaced through Claude for this group' },
+    ],
+    blocked: [
+      { d:'r', t:'WAM — separate regulated entity. Investment content requires separate group membership.' },
+      { d:'r', t:'Finance, Technology — separate domains.' },
+      { d:'r', t:'Strategic & M&A and HR — permanently excluded.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming on every WRM upload' },
+      { d:'o', t:'Flow 2 monitors WRM — insurance compliance docs that go stale are flagged. Compliance keyword override applies.' },
+      { d:'o', t:'Flow 3 watches WRM closely — provincial regulator retention requirements mean many files will never reach purge candidacy. Any that do escalate immediately.' },
+    ],
+    note: 'CCIR\'s emerging MGA oversight framework makes WRM\'s separation increasingly important. The audit-scoped access model here mirrors WAM exactly.'
+  },
+  advisordesk: {
+    who: [
+      { d:'g', t:'The Advisor Desk product team and Motiv Ventures (25% shareholder) — a separate legal entity from WealthCo Inc.' },
+      { d:'g', t:'CPA firm advisors do not use SharePoint at all — they access everything through Advisor Desk. SharePoint is invisible to them.' },
+      { d:'g', t:'Bryton is transitioning to President of Advisor Desk and owns this domain end-to-end' },
+    ],
+    access: [
+      { d:'g', t:'Hub, Client Services, Operations — baseline for internal team' },
+      { d:'g', t:'Advisor Desk site: platform IP, product architecture, Motiv partnership documentation, IA Pathway — everything belonging to the 75/25 entity' },
+      { d:'g', t:'Motiv Ventures: time-limited, read-only guest access scoped to Advisor Desk only. Provisioned by Sophie, logged, revoked on departure.' },
+    ],
+    claude: [
+      { d:'b', t:'Claude queries Hub, Client Services, Operations, and Advisor Desk for internal team members' },
+      { d:'b', t:'The Advisor Desk agent (for CPA advisors) assembles client briefings from Snowflake + Zendesk — SharePoint is a back-end source, never exposed directly to CPA users' },
+    ],
+    blocked: [
+      { d:'r', t:'Motiv never accesses any other WealthCo site — entity boundary is enforced at Entra ID level' },
+      { d:'r', t:'CPA firm advisors have no M365 credentials and cannot navigate SharePoint' },
+      { d:'r', t:'Technology site holds WealthCo\'s internal tech ops — Advisor Desk holds the product entity\'s content. The boundary is firm.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 enforces naming on Advisor Desk uploads — product IP and architecture docs must follow convention' },
+      { d:'o', t:'Flow 2 monitors Advisor Desk — stale product docs flagged to Bryton as content lead' },
+      { d:'o', t:'Flow 3 watches Advisor Desk — entity IP approaching purge candidacy escalates to David and Sophie' },
+    ],
+    note: '⚠ Snowflake ingestion from Advisor Desk is pending OD-11: unified client ID alignment with Motiv Ventures. Until resolved, the bidirectional Snowflake connection is not live.'
+  },
+  executive: {
+    who: [
+      { d:'g', t:'David Udy (CEO) and Sophie Blais (President & CCO) — the only two members of both restricted groups' },
+      { d:'g', t:'Sophie is also Site Owner across all 12 sites — she provisions access, assigns security groups, and manages guest accounts' },
+      { d:'g', t:'Leah Fochuk holds WC-HR-Restricted membership only' },
+    ],
+    access: [
+      { d:'g', t:'All functional sites via WC-Leadership — Hub, Client Services, Finance, Operations, Technology, IAN Internal' },
+      { d:'g', t:'Strategic & M&A — David and Sophie only. Content here is permanently excluded from Claude and Snowflake.' },
+      { d:'g', t:'Human Resources — David, Sophie, and Leah. Also permanently excluded from Claude and Snowflake.' },
+    ],
+    claude: [
+      { d:'r', t:'Claude does not index Strategic & M&A or HR at connector level — this is architectural, not a permissions setting' },
+      { d:'r', t:'Even David and Sophie asking Claude about M&A content will return nothing — the sites are excluded before Claude ever sees them' },
+      { d:'b', t:'Claude does work for their functional site access — Leadership group content is fully queryable' },
+    ],
+    blocked: [
+      { d:'r', t:'Claude exclusion for M&A and HR is non-negotiable and permanent. It protects the most sensitive content from AI exposure regardless of who is asking.' },
+      { d:'r', t:'M&A content is confirmed to live on David\'s personal OneDrive — not in SharePoint at all.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 3 routes directly to David and Sophie for every purge approval across all sites — they are the sign-off authority for all permanent deletions' },
+      { d:'o', t:'Flow 1 and Flow 2 apply to restricted sites — even M&A and HR content must follow naming convention and archive age rules' },
+    ],
+    note: null
+  },
+  cpa: {
+    who: [
+      { d:'g', t:'CPA firm partners and advisors from WealthCo\'s IAN network — external users, not WealthCo employees' },
+      { d:'g', t:'15 current CPA firms. Access is granted via Microsoft guest accounts, not WealthCo M365 credentials.' },
+    ],
+    access: [
+      { d:'g', t:'IAN Network — Partner Resources only. A lightweight Communication Site for document distribution: resources, product guides, compliance templates, onboarding materials.' },
+      { d:'r', t:'No access to any other site in the WealthCo tenant. The boundary is enforced at Entra ID.' },
+      { d:'r', t:'Mighty Networks (separate platform) handles community, education, and CPD — that content stays there and is not duplicated in SharePoint.' },
+    ],
+    claude: [
+      { d:'r', t:'IAN Partner Resources is excluded from the Claude M365 index — it is external-facing and must never be indexed alongside internal content' },
+      { d:'r', t:'CPA advisors get their client view through Advisor Desk, not Claude. The Advisor Desk agent assembles briefings from Snowflake and SharePoint back-end — SharePoint is invisible to them.' },
+    ],
+    blocked: [
+      { d:'r', t:'Everything except IAN Partner Resources is blocked at Entra ID level — the guest account has no visibility of any internal site' },
+      { d:'r', t:'No Snowflake access. No Claude access. Read-only document distribution only.' },
+    ],
+    pa: [
+      { d:'o', t:'Flow 1 applies to IAN Partner Resources — WealthCo staff uploading resources to this site must follow naming convention' },
+      { d:'o', t:'Flow 2 monitors the site — stale partner-facing documents are flagged (lower priority than internal sites)' },
+      { d:'o', t:'Flow 3 does not apply — no purge-candidate classification expected on a document distribution site' },
+    ],
+    note: 'CPA guest access is time-limited, read-only, Sophie-provisioned, and revoked on departure. Entra B2B is the recommended mechanism for any future structured partner relationships.'
+  },
+  auditor: {
+    who: [
+      { d:'g', t:'ASC, BCSC, AIC, ICBC, FSRA, or other provincial/federal regulators — external examiners, not WealthCo employees' },
+      { d:'g', t:'Also applies to Motiv Ventures representatives during shareholder or audit reviews of the Advisor Desk entity' },
+    ],
+    access: [
+      { d:'g', t:'Time-limited, read-only guest account provisioned by Sophie — scoped to the relevant site only (WAM, WRM, or Advisor Desk)' },
+      { d:'g', t:'Access is logged from provisioning to revocation. Sophie handles this as Site Owner — no IT ticket required.' },
+      { d:'g', t:'The site-specific isolation is exactly why WAM, WRM, and Advisor Desk are separate sites. An examiner can be given a clean, bounded view with no other WealthCo content visible.' },
+    ],
+    claude: [
+      { d:'r', t:'Guest accounts are not in the Claude M365 Connector scope — no AI access for external users' },
+    ],
+    blocked: [
+      { d:'r', t:'No access to any other WealthCo site — Entra ID guest account is scoped to the audit site only' },
+      { d:'r', t:'No Snowflake access — RBAC covers internal groups only' },
+      { d:'r', t:'No Claude access — external guests are outside the M365 Connector boundary' },
+    ],
+    pa: [
+      { d:'o', t:'Auditors have read-only access — they cannot upload files, so Flow 1 does not fire for them' },
+      { d:'o', t:'Flows 2 and 3 run on the site independently of the auditor\'s presence — governance continues in the background' },
+    ],
+    note: 'Account revocation is immediate on departure. This is a standing protocol — Sophie does not wait for an IT ticket. Access is never left open after an examination window closes.'
+  }
+};
+
+function renderDesc(role) {
+  const n = narratives[role];
+  const r = roles[role];
+  if (!n) return;
+  document.getElementById('descEmpty').style.display = 'none';
+  const content = document.getElementById('descContent');
+  content.classList.add('visible');
+  document.getElementById('dRoleName').textContent = r.label;
+  document.getElementById('dGroupTag').textContent = r.group;
+
+  const mkBullets = (arr) => arr.map(b =>
+    `<div class="desc-bullet"><div class="desc-bullet-dot ${b.d}"></div><span>${b.t}</span></div>`
+  ).join('');
+
+  document.getElementById('dWho').innerHTML = mkBullets(n.who);
+  document.getElementById('dAccess').innerHTML = mkBullets(n.access);
+  document.getElementById('dClaude').innerHTML = mkBullets(n.claude);
+  document.getElementById('dBlocked').innerHTML = mkBullets(n.blocked);
+  document.getElementById('dPA').innerHTML = mkBullets(n.pa);
+  document.getElementById('dNote').innerHTML = n.note
+    ? `<div class="desc-note">${n.note}</div>` : '';
+}
+
+function resetDesc() {
+  document.getElementById('descEmpty').style.display = '';
+  document.getElementById('descContent').classList.remove('visible');
+}
+
+const siteNames = {
+  hub: 'Intranet Hub', cs: 'Client Services', fin: 'Finance & Reporting',
+  ops: 'Operations', tech: 'Technology', wam: 'WAM', wrm: 'WRM',
+  ad: 'Advisor Desk', 'ian-i': 'IAN Internal', 'ian-e': 'IAN Partner Resources'
+};
+
+const roles = {
+  allstaff: {
+    label: 'All Staff', group: 'WC-All-Staff',
+    groups: ['allstaff'],
+    sites: ['hub','cs','ops'],
+    claudeSites: ['hub','cs','ops'],
+    snowSites: [], snowNote: 'No Snowflake ingestion — general staff content does not feed the data lake.',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Sees Hub, Client Services, Operations' },
+      { d:'g', t:'Claude queries those 3 sites — permissions enforced at query time' },
+      { d:'r', t:'No access to Finance, WAM, WRM, Technology, or restricted sites' },
+      { d:'r', t:'No Snowflake ingestion for this role' },
+    ]
+  },
+  advisor: {
+    label: 'Advisors', group: 'WC-Advisors',
+    groups: ['allstaff','advisors'],
+    sites: ['hub','cs','ops','ian-i'],
+    claudeSites: ['hub','cs','ops','ian-i'],
+    snowSites: [], snowNote: 'Advisory content (IAN, Client Services) does not feed Snowflake directly. Client documents are linked via the unified client ID — ingested at the WAM/WRM/CS level.',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Sees Hub, Client Services, Operations, IAN Internal' },
+      { d:'g', t:'Claude assembles cross-site answers from all 4 sites simultaneously' },
+      { d:'r', t:'No direct Snowflake feed — data lake access via additive group membership (e.g. + WC-WAM)' },
+    ]
+  },
+  planner: {
+    label: 'Financial Planner', group: 'WC-Advisors + WC-WAM + WC-WRM',
+    groups: ['allstaff','advisors','wam','wrm'],
+    sites: ['hub','cs','ops','ian-i','wam','wrm'],
+    claudeSites: ['hub','cs','ops','ian-i','wam','wrm'],
+    snowSites: ['wam','wrm','cs'],
+    snowNote: 'WAM, WRM, and Client Services metadata ingested. Unified client ID links all three — Claude M365 delivers the holistic client view in a single query: investment (WAM) + insurance (WRM) + plan (Client Services).',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Full holistic client view: investment (WAM) + insurance (WRM) + planning (Client Services)' },
+      { d:'g', t:'Claude queries across all 6 sites simultaneously — entity separation is invisible to the advisor' },
+      { d:'g', t:'WAM, WRM, and Client Services all feed Snowflake — unified client ID is the connective tissue' },
+      { d:'r', t:'Additive group membership required — must be in WC-Advisors + WC-WAM + WC-WRM' },
+    ]
+  },
+  finance: {
+    label: 'Finance', group: 'WC-Finance',
+    groups: ['allstaff','finance'],
+    sites: ['hub','cs','ops','fin'],
+    claudeSites: ['hub','cs','ops','fin'],
+    snowSites: ['fin'],
+    snowNote: 'Finance & Reporting metadata ingested on schedule. CRA 7-year retention enforced at library level before ingestion. Cortex AI supports financial reporting and trend analysis.',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Sees Hub, Client Services, Operations, Finance & Reporting' },
+      { d:'g', t:'Finance & Reporting is the sole Snowflake feed for this role' },
+      { d:'g', t:'CRA 7-yr retention applies — compliance flags enforced before ingestion' },
+    ]
+  },
+  technology: {
+    label: 'Technology', group: 'WC-Technology',
+    groups: ['allstaff','technology'],
+    sites: ['hub','cs','ops','tech'],
+    claudeSites: ['hub','cs','ops','tech'],
+    snowSites: ['tech'],
+    snowNote: 'Technology site metadata ingested — M365 admin, data lake architecture, AI infrastructure, security docs. Bryton owns this pipeline end-to-end.',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Sees Hub, Client Services, Operations, Technology' },
+      { d:'g', t:'Technology site is the sole Snowflake feed — Bryton owns this pipeline' },
+      { d:'g', t:'Covers M365 admin, data lake governance, AI infrastructure, vendor contracts' },
+    ]
+  },
+  wam: {
+    label: 'WAM Team', group: 'WC-WAM',
+    groups: ['allstaff','wam'],
+    sites: ['hub','cs','ops','wam'],
+    claudeSites: ['hub','cs','ops','wam'],
+    snowSites: ['wam'],
+    snowNote: 'WAM metadata ingested — regulatory filings, investment records, portfolio documents. ASC/BCSC audit-scoped: examiner access in Snowflake mirrors the SharePoint WC-WAM group exactly.',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Sees Hub, Client Services, Operations, WAM' },
+      { d:'g', t:'WAM is the sole Snowflake feed — audit-scoped, ASC/BCSC aligned' },
+      { d:'g', t:'Examiner access model mirrors SharePoint group in Snowflake RBAC' },
+    ]
+  },
+  wrm: {
+    label: 'WRM Team', group: 'WC-WRM',
+    groups: ['allstaff','wrm'],
+    sites: ['hub','cs','ops','wrm'],
+    claudeSites: ['hub','cs','ops','wrm'],
+    snowSites: ['wrm'],
+    snowNote: 'WRM metadata ingested — insurance records, compliance docs, provincial regulator filings. AIC/ICBC/FSRA audit access scoped at the Snowflake role level.',
+    pa: true, zd: false,
+    info: [
+      { d:'g', t:'Sees Hub, Client Services, Operations, WRM' },
+      { d:'g', t:'WRM is the sole Snowflake feed — AIC/ICBC/FSRA audit-scoped' },
+      { d:'g', t:'Provincial regulator access mirrors SharePoint group in Snowflake RBAC' },
+    ]
+  },
+  advisordesk: {
+    label: 'Advisor Desk / CPA (via AD)', group: 'WC-Advisor-Desk',
+    groups: ['allstaff','advisordesk'],
+    sites: ['hub','cs','ops','ad'],
+    claudeSites: ['hub','cs','ops','ad'],
+    snowSites: ['ad'],
+    snowNote: '⚠ Pending OD-11: unified client ID alignment with Motiv required before Advisor Desk metadata is ingested. Once live — Advisor Desk agent retrieves portfolio data FROM Snowflake (bidirectional) and surfaces it within the platform. CPA advisors never touch SharePoint directly.',
+    pa: true, zd: true,
+    info: [
+      { d:'g', t:'Internal: sees Hub, Client Services, Operations, Advisor Desk' },
+      { d:'g', t:'CPA advisors access via Advisor Desk only — SharePoint is invisible to them' },
+      { d:'g', t:'Advisor Desk agent retrieves from Snowflake + Zendesk to assemble client briefings' },
+      { d:'r', t:'Snowflake ingestion blocked pending OD-11 (Bryton / Motiv client ID alignment)' },
+    ]
+  },
+  executive: {
+    label: 'Executive — David / Sophie', group: 'WC-Strategic-Restricted + WC-HR-Restricted',
+    groups: ['allstaff','leadership','strategic','hr','finance'],
+    sites: ['hub','cs','ops','fin','tech'],
+    claudeSites: [],
+    snowSites: [], snowNote: null,
+    pa: true, zd: false,
+    info: [
+      { d:'r', t:'Strategic & M&A and HR excluded from Claude at connector level — even for David and Sophie' },
+      { d:'g', t:'Access to all functional sites via Leadership group' },
+      { d:'r', t:'Restricted sites hidden from site directory — not discoverable' },
+      { d:'g', t:'Power Automate purge escalation routes directly to David and Sophie for sign-off' },
+    ]
+  },
+  cpa: {
+    label: 'CPA Partners', group: 'WC-IAN-External',
+    groups: ['ianext'],
+    sites: ['ian-e'],
+    claudeSites: [],
+    snowSites: [], snowNote: null,
+    pa: false, zd: false,
+    info: [
+      { d:'g', t:'Access to IAN Partner Resources only — nothing else in the tenant' },
+      { d:'r', t:'Not indexed by Claude — external site kept outside the AI layer' },
+      { d:'r', t:'No Snowflake ingestion from this site' },
+      { d:'g', t:'Access is time-limited, read-only, Sophie-provisioned, revoked on departure' },
+    ]
+  },
+  auditor: {
+    label: 'Regulator / Auditor', group: 'Time-limited guest — scoped site only',
+    groups: [],
+    sites: [],
+    claudeSites: [],
+    snowSites: [], snowNote: null,
+    pa: false, zd: false,
+    auditSite: true,
+    info: [
+      { d:'g', t:'Sophie provisions a time-limited, read-only guest account scoped to WAM, WRM, or Advisor Desk only' },
+      { d:'g', t:'Access is logged. Account revoked immediately on departure. No IT ticket required.' },
+      { d:'r', t:'No Claude access — guest accounts are not in M365 Connector scope' },
+      { d:'r', t:'No Snowflake access — Snowflake RBAC mirrors internal groups only' },
+    ]
+  }
+};
+
+let current = null;
+
+function renderClaude(cfg) {
+  const el = document.getElementById('claudeRules');
+  if (!cfg.claudeSites || cfg.claudeSites.length === 0) {
+    el.innerHTML = `
+      <div class="cc-rule"><div class="crd crd-r"></div><div><strong>Claude not in path for this role.</strong> Sites accessed are either excluded, external-only, or guest-scoped.</div></div>
+      <div class="cc-rule"><div class="crd crd-r"></div><div><strong>Strategic &amp; M&amp;A and HR permanently excluded</strong> at connector level.</div></div>
+      <div class="cc-rule"><div class="crd crd-r"></div><div>Archive libraries excluded across all sites. No data copied or stored.</div></div>`;
+    return;
+  }
+  const list = cfg.claudeSites.map(s => siteNames[s]).filter(Boolean).join(' · ');
+  el.innerHTML = `
+    <div class="cc-rule active-rule"><div class="crd crd-g"></div><div><strong>Sites Claude queries for this role:</strong> ${list}</div></div>
+    <div class="cc-rule active-rule"><div class="crd crd-g"></div><div>Entra ID permissions enforced at query time. Results scoped to this role's access only. No data copied or stored.</div></div>
+    <div class="cc-rule"><div class="crd crd-r"></div><div><strong>Strategic &amp; M&amp;A and HR permanently excluded</strong> at connector level — not just permissions.</div></div>
+    <div class="cc-rule"><div class="crd crd-r"></div><div>Archive libraries excluded across all sites.</div></div>`;
+}
+
+function renderSnow(cfg) {
+  const el = document.getElementById('snowSteps');
+  const zdBox = document.getElementById('zdBox');
+  const zdArrow = document.getElementById('zdArrow');
+  const mnNote = document.getElementById('mnNote');
+
+  // Zendesk highlight
+  zdBox.parentElement.style.borderColor = cfg.zd ? 'rgba(48,111,147,0.4)' : 'transparent';
+
+  if (!cfg.snowSites || cfg.snowSites.length === 0) {
+    el.innerHTML = `
+      <div class="sc2-step"><div class="step-n" style="background:#f0f0f0;border-color:#ccc;color:#aaa;">✕</div><div><strong>No Snowflake ingestion for this role.</strong> ${cfg.snowNote || ''}</div></div>
+      <div class="sc2-step"><div class="step-n" style="background:#e8f0f6;border-color:#6290AB;color:#306F93;">i</div><div><strong>RBAC mirrors Entra ID</strong> — 13 security groups map to Snowflake roles. Same access model, both layers.</div></div>`;
+    return;
+  }
+
+  const list = cfg.snowSites.map(s => siteNames[s]).filter(Boolean).join(', ');
+  const isAD = cfg.snowSites.includes('ad');
+  const bidir = isAD ? `<span class="bidir-badge">↔ bidirectional</span>` : '';
+
+  el.innerHTML = `
+    <div class="sc2-step lit-step"><div class="step-n">1</div><div><strong>Sites feeding Snowflake for this role:</strong> ${list} ${bidir}. Document metadata, library columns, file-level attributes ingested on schedule.</div></div>
+    <div class="sc2-step lit-step"><div class="step-n">2</div><div><strong>RBAC mirrors Entra ID</strong> — this role's Snowflake access matches its SharePoint group exactly. No broader exposure.</div></div>
+    <div class="sc2-step lit-step"><div class="step-n" style="${isAD ? 'background:#fef3dc;border-color:#BD9521;color:#BD9521;' : ''}">${isAD ? '!' : '3'}</div><div>${cfg.snowNote}</div></div>
+    ${!isAD ? `<div class="sc2-step lit-step"><div class="step-n">4</div><div><strong>Cortex AI analytics</strong> — structured queries against the data lake, complementary to Claude's document search layer.</div></div>` : ''}
+    ${isAD ? `<div class="sc2-step lit-step"><div class="step-n">4</div><div><strong>Cortex AI analytics</strong> + <strong>Zendesk service history</strong> — Advisor Desk agent assembles portfolio (Snowflake) + service history (Zendesk) + documents (SharePoint) into a single client briefing.</div></div>` : ''}`;
+}
+
+function selectRole(btn) {
+  const role = btn.dataset.role;
+  if (current === role) { resetAll(); return; }
+  current = role;
+
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const cfg = roles[role];
+
+  // Entra pills
+  document.querySelectorAll('.eg-pill').forEach(p => {
+    p.classList.toggle('lit', cfg.groups.includes(p.dataset.g));
+  });
+
+  // Hub
+  document.getElementById('siteHub').classList.toggle('lit', cfg.sites.includes('hub'));
+
+  // Sites
+  document.querySelectorAll('.site-card').forEach(card => {
+    if (card.classList.contains('excluded')) return;
+    const sg = card.dataset.groups.split(',');
+    card.classList.toggle('lit', sg.some(g => cfg.groups.includes(g)));
+  });
+
+  // Auditor special — light up WAM, WRM, AD dimly
+  if (cfg.auditSite) {
+    ['wam','wrm','ad'].forEach(s => {
+      const c = document.querySelector(`[data-site="${s}"]`);
+      if (c) { c.style.opacity = '0.6'; c.style.transform = 'translateY(-1px)'; }
+    });
+  }
+
+  const hasClaude = cfg.claudeSites && cfg.claudeSites.length > 0;
+  const hasSnow = cfg.snowSites && cfg.snowSites.length > 0;
+
+  document.getElementById('arrowClaude').classList.toggle('lit', hasClaude);
+  document.getElementById('arrowSnow').classList.toggle('lit', hasSnow || cfg.zd);
+  document.getElementById('claudeCard').classList.toggle('lit', hasClaude);
+  document.getElementById('snowCard').classList.toggle('lit', hasSnow || cfg.zd);
+  // PA pill highlighting — show which sites this role touches in each flow
+  const roleSites = new Set(cfg.sites);
+  document.querySelectorAll('.pa-pill').forEach(pill => {
+    const ps = pill.dataset.pasite;
+    pill.classList.toggle('pa-lit', roleSites.has(ps));
+  });
+  const tag = document.getElementById('paRoleTag');
+  tag.textContent = cfg.label;
+  tag.style.opacity = '1';
+
+  renderDesc(role);
+  // PA is always on — nothing to reset
+  document.getElementById('fl1').classList.toggle('lit', true);
+
+  renderClaude(cfg);
+  renderSnow(cfg);
+}
+
+function resetAll() {
+  current = null;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.eg-pill').forEach(p => p.classList.remove('lit'));
+  document.getElementById('siteHub').classList.remove('lit');
+  document.querySelectorAll('.site-card').forEach(c => {
+    c.classList.remove('lit');
+    c.style.opacity = ''; c.style.transform = '';
+  });
+  ['arrowClaude','arrowSnow','claudeCard','snowCard'].forEach(id =>
+    document.getElementById(id).classList.remove('lit'));
+  resetDesc();
+  document.querySelectorAll('.pa-pill').forEach(p => p.classList.remove('pa-lit'));
+  document.getElementById('paRoleTag').style.opacity = '0';
+  // PA panel is always-on — nothing to reset
+  document.getElementById('zdBox').parentElement.style.borderColor = 'transparent';
+
+  document.getElementById('claudeRules').innerHTML = `
+    <div class="cc-rule"><div class="crd crd-g"></div><div>Select a role to see which sites Claude queries for this user.</div></div>
+    <div class="cc-rule"><div class="crd crd-r"></div><div><strong>Strategic &amp; M&amp;A and HR permanently excluded</strong> at connector level.</div></div>
+    <div class="cc-rule"><div class="crd crd-r"></div><div>Archive libraries excluded across all sites. No data copied or stored.</div></div>`;
+  document.getElementById('snowSteps').innerHTML = `
+    <div class="sc2-step"><div class="step-n">—</div><div>Select a role to see which sites feed Snowflake and how the data lake connects.</div></div>
+    <div class="sc2-step"><div class="step-n" style="background:#e8f0f6;border-color:#6290AB;color:#306F93;">i</div><div><strong>RBAC mirrors Entra ID</strong> — 13 security groups map directly to Snowflake roles.</div></div>`;
+}
+</script>
+
+</body>
+</html>
